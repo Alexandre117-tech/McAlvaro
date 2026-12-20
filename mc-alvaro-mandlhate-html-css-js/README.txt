@@ -1,0 +1,1 @@
+MC Álvaro Mandlhate — Website em HTML, CSS e JavaScript puro.\n\nAbra index.html no navegador ou use Live Server no VS Code.\nEstrutura: index.html, css/style.css, js/script.js e assets/.\nO formulário abre o WhatsApp 258866951590. Confirme os contactos antes de publicar.\n
