@@ -861,4 +861,146 @@ footer small { font-size: 13px; color: #a39c8e; }
     border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   }
   .header nav a { border-bottom-color: rgba(255, 255, 255, 0.14); }
+}               
+
+
+
+/* Base do .stats caso ainda não esteja no CSS */
+.hero .stats {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+/* Tablet / ecrãs médios */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: end;
+    gap: 28px;
+    padding: calc(var(--header-h) + 36px) 6% 135px;
+  }
+
+  .hero-content {
+    max-width: none;
+    align-self: center;
+  }
+
+  .hero .stats {
+    grid-column: 1 / -1;
+    order: 3;
+    margin-top: 8px;
+    max-width: 560px;
+  }
+
+  .hero-media {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    top: auto;
+    width: 100%;
+    height: 440px;
+    align-self: end;
+  }
+
+  .hero-media img {
+    height: 100%;
+    max-height: 440px;
+  }
+
+  .hero-seal {
+    top: calc(var(--header-h) + 18px);
+    right: 5%;
+    width: 96px;
+    height: 96px;
+  }
+
+  .hero-seal span {
+    font-size: 18px;
+  }
+
+  .hero-curve {
+    height: 88px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: calc(var(--header-h) + 28px) 6% 110px;
+    text-align: left;
+  }
+
+  .hero-content {
+    order: 1;
+  }
+
+  .lead {
+    font-size: 15.5px;
+    max-width: none;
+  }
+
+  .actions .btn {
+    flex: 1 1 160px;
+    padding: 13px 18px;
+  }
+
+  .hero .stats {
+    order: 2;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 0;
+    max-width: none;
+  }
+
+  .hero-media {
+    order: 3;
+    height: 310px;
+    margin-bottom: -24px;
+  }
+
+  .hero-media::before {
+    width: 86%;
+    bottom: 2%;
+  }
+
+  .hero-media img {
+    max-height: 310px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  }
+
+  /* Em ecrãs estreitos o selo costuma competir com o H1; oculte ou deixe no canto inferior */
+  .hero-seal {
+    display: none;
+  }
+
+  .hero-curve {
+    height: 68px;
+  }
+}
+
+/* Acessibilidade: respeita preferência por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .hero-wrapper::before,
+  .hero-media::before,
+  .hero-media img,
+  .hero-seal,
+  .hero-seal svg,
+  .hero-title .line > span,
+  .lead,
+  .actions,
+  .hero-reply,
+  .wave i {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
