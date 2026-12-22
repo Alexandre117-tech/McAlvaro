@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var WA_NUMBER = '258866519590';
+  var WA_NUMBER = '866951590';
 
   // Ano no rodapé
   var year = document.getElementById('year');
@@ -13,6 +13,16 @@
   }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Botão flutuante de WhatsApp: escondido enquanto o hero (que já tem botões) está à vista
+  var waFloat = document.querySelector('.wa-float');
+  var heroEl = document.getElementById('inicio');
+  if (waFloat && heroEl && 'IntersectionObserver' in window) {
+    waFloat.classList.add('is-hidden');
+    new IntersectionObserver(function (entries) {
+      waFloat.classList.toggle('is-hidden', entries[0].intersectionRatio > 0.4);
+    }, { threshold: [0, 0.4, 0.6, 1] }).observe(heroEl);
+  }
 
   // Menu mobile
   var menu = document.getElementById('menu');
@@ -73,21 +83,20 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-// Contadores animados
+  // Contadores animados
   var counters = document.querySelectorAll('[data-count]');
-  function formatNum(n) {
-    return String(n).padStart(2, '0');
-  }
   function runCounter(el) {
     var target = parseInt(el.getAttribute('data-count'), 10);
     var suffix = el.getAttribute('data-suffix') || '';
-    if (reduce || isNaN(target)) { el.textContent = formatNum(target) + suffix; return; }
+    if (reduce || isNaN(target)) { el.textContent = target + suffix; return; }
     var start = null, dur = 1800;
     function step(ts) {
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
-      var current = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      el.textContent = formatNum(current) + suffix;
+      var val = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      var len = parseInt(el.getAttribute('data-len'), 10) || 0;
+      while (val.length < len) val = '0' + val;
+      el.textContent = val + suffix;
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -98,7 +107,10 @@
   if (heroStats && !reduce) {
     var heroCounters = heroStats.querySelectorAll('[data-count]');
     heroCounters.forEach(function (el) {
-      el.textContent = '0' + (el.getAttribute('data-suffix') || '');
+      var sfx = el.getAttribute('data-suffix') || '';
+      var digits = el.textContent.replace(sfx, '').trim().length;
+      el.setAttribute('data-len', digits);
+      el.textContent = new Array(digits + 1).join('0') + sfx;
     });
     var counted = false;
     var startHero = function () {
