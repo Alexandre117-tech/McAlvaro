@@ -7,7 +7,7 @@
   <title>Tabela 2027 &amp; Condições | MC Álvaro Mandlhate</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="css/style.css">
  <style>
   /* ---------- Tabela 2027 & Condições ---------- */
 .rates-hero {
@@ -341,6 +341,62 @@
   .pick-btn {
     width: 100%;
   }
+}
+
+/* ---------- Fix definitivo do Hero da Tabela 2027 ---------- */
+.rates-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 80% at 75% 25%, rgba(243, 228, 189, 0.22) 0%, rgba(179, 160, 107, 0) 70%),
+    linear-gradient(115deg, #26292c 0%, #5c4e32 52%, #7d6b43 100%);
+}
+
+.rates-hero .header {
+  position: relative;
+  margin-bottom: 0;
+  background: rgba(30, 32, 35, 0.85);
+}
+
+.rates-hero-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 68px 6% 145px; /* espaço real para a onda não tocar no texto */
+}
+
+.rates-hero-inner h1 {
+  margin: 0 0 14px;
+  font: 400 clamp(38px, 5vw, 60px) / 1.06 'Cormorant Garamond', Georgia, serif;
+  color: #fff;
+}
+
+.rates-hero-inner p:last-child {
+  margin: 0 auto;
+  max-width: 540px;
+  color: #f3ead4;
+}
+
+/* Força a curva a ficar SEMPRE no rodapé do .rates-hero */
+.rates-hero .hero-curve {
+  position: relative;
+  z-index: 2;
+  margin-top: 0 !important;
+  line-height: 0;
+}
+
+.rates-hero .hero-curve svg {
+  display: block;
+  width: 100%;
+  height: 76px;
+}
+
+/* Garante que .rates-main fica bem encaixado sem cortar o topo */
+.rates-main {
+  margin-top: -28px !important;
+  z-index: 4;
 }
  </style>
 </head>
