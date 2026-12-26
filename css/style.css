@@ -1,8 +1,12 @@
-
+/* =====================================================================
+   MC Álvaro Mandlhate — style.css
+   Ordem: 1 base · 2 header · 3 hero · 4 componentes · 5 secções
+          6 galeria/lightbox · 7 RESPONSIVO (tudo no fim)
+   ===================================================================== */
 
 /* ---------- 1. Base ---------- */
 :root {
-  --cream: #f3efe7;
+  --cream: #f3efe7; 
   --cream-soft: #faf8f4;
   --gold: #85734a;          /* escurecido: texto branco passa o contraste AA */
   --gold-dark: #6b5b38;
@@ -184,8 +188,8 @@ a { text-decoration: none; color: inherit; }
   position: absolute;
   right: 3%;
   top: calc(var(--header-h) + 6px);
-  bottom: 110px;
-  width: 48%;
+  bottom: 150px;
+  width: 68%;
   z-index: 2;
   display: flex;
   justify-content: center;
@@ -873,4 +877,48 @@ footer small { font-size: 13px; color: #a39c8e; }
   .lead, .actions, .hero-reply, .hero-seal, .hero-media img, .hero .stats { opacity: 1; animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   * { transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 960px) {
+  :root { 
+    --header-h: 70px; 
+    /* Remova ou reduza bastante o --media-h se ainda precisar dele */
+  }
+
+  .hero {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    min-height: 0;
+    /* Reduzido de +14px para ficar colado logo abaixo do header */
+    padding: calc(var(--header-h) + 0px) 6% 120px; 
+  }
+
+  .hero-media {
+    position: relative;
+    top: auto; right: auto; bottom: auto;
+    width: min(100%, 420px);
+    height: auto;              /* <--- Deixa a altura acompanhar a foto */
+    max-height: 360px;         /* <--- Limita para não ficar gigante no tablet */
+    margin-top: 0;
+    order: -1;
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: auto;              /* <--- Evita o espaço vazio acima da cabeça */
+    object-fit: cover;         /* <--- Preenche melhor sem encolher demais */
+    object-position: 50% 20%;  /* <--- Mantém a cabeça próxima ao topo */
+    -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  }
+
+  .hero-content { 
+    order: 1; 
+    max-width: 640px; 
+    width: 100%; 
+    /* Sobe o título um pouco por cima da base desvanecida da foto */
+    margin-top: -50px;         
+  }
 }
