@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="/js/home.js"></script>
   <style>
     /* Estilos específicos da página da Galeria */
     .gallery-hero {
@@ -186,6 +187,146 @@
       color: #f3efe7;
     }
 
+    /* Modal / Lightbox de álbum */
+    .lightbox[hidden] { display: none; }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 24px 24px;
+      background: rgba(18, 20, 23, 0.92);
+      backdrop-filter: blur(6px);
+      color: #f6efde;
+    }
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .lb-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lb-title {
+      font: 600 22px / 1.2 'Cormorant Garamond', Georgia, serif;
+      color: #fff;
+    }
+    .lb-counter {
+      font: 700 11px / 1 'DM Sans', sans-serif;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #e6d3a3;
+    }
+    .lb-close {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(243, 228, 189, 0.45);
+      background: transparent;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .lb-close:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .lb-body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1060px;
+      height: 100%;
+      margin: 0 auto;
+      min-height: 0;
+    }
+    .lb-stage {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-height: 100%;
+      width: 100%;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: min(66vh, 680px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 1px solid rgba(243, 228, 189, 0.25);
+      background: #0e1012;
+    }
+    .lb-stage figcaption {
+      font-size: 13px;
+      color: #dfd6c3;
+      text-align: center;
+      max-width: 760px;
+    }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(243, 228, 189, 0.45);
+      background: rgba(24, 27, 30, 0.82);
+      color: #f3e4bd;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .lb-nav:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .lb-nav[hidden] { display: none; }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+
+    .lb-thumbs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .lb-thumbs[hidden] { display: none; }
+    .lb-thumb {
+      width: 64px;
+      height: 46px;
+      padding: 0;
+      border: 2px solid transparent;
+      background: #0e1012;
+      cursor: pointer;
+      opacity: 0.6;
+      overflow: hidden;
+      transition: .2s;
+    }
+    .lb-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lb-thumb:hover,
+    .lb-thumb[aria-current="true"] {
+      opacity: 1;
+      border-color: #e6d3a3;
+    }
+
     @media (max-width: 960px) {
       .gp-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -193,10 +334,14 @@
       .gallery-hero { padding-bottom: 70px; }
       .gallery-page-main { padding: 48px 6% 72px; }
       .gp-grid { grid-template-columns: 1fr; gap: 22px; }
+      .lightbox { padding: 14px; }
+      .lb-nav { width: 38px; height: 38px; font-size: 22px; }
+      .lb-thumb { width: 52px; height: 38px; }
     }
   </style>
 </head>
 <body>
+
 
 
 <div class="gallery-hero">
@@ -211,7 +356,7 @@
       <a href="index.html#sobre">Sobre</a>
       <a href="index.html#servicos">Serviços</a>
       <a href="galeria.html">Galeria</a>
-      <a href="tabela-2027.html">Preços</a>
+      <a href="index.html#precos">Preços</a>
       <a class="navbutton" href="index.html#contactos">Reservar Data</a>
     </nav>
   </header>
@@ -219,7 +364,7 @@
   <div class="gallery-hero-inner">
     <p class="eyebrow">PORTFÓLIO DE ATUAÇÕES</p>
     <h1>Galeria &amp; <em>Provas Reais</em></h1>
-    <p>Explore fotografias de casamentos, lobolos, graduações, eventos corporativos e comprovativos de clientes. Clique em qualquer imagem para ampliar.</p>
+    <p>Explore fotografias de casamentos, noivados, graduações, eventos corporativos e comprovativos de clientes. Clique em qualquer imagem para ver o conjunto completo.</p>
   </div>
 
   <div class="hero-curve" aria-hidden="true">
@@ -234,104 +379,327 @@
     <div class="gallery-page-filters" role="tablist" aria-label="Filtrar galeria">
       <button class="gp-filter-btn active" type="button" data-filter="all">Tudo</button>
       <button class="gp-filter-btn" type="button" data-filter="casamento">Casamentos</button>
-      <button class="gp-filter-btn" type="button" data-filter="lobolo">Lobolo</button>
+      <button class="gp-filter-btn" type="button" data-filter="noivado">Noivados</button>
       <button class="gp-filter-btn" type="button" data-filter="graduacao">Graduações</button>
       <button class="gp-filter-btn" type="button" data-filter="corporativo">Corporativos</button>
-      <button class="gp-filter-btn" type="button" data-filter="prova">Comprovativos</button>
     </div>
 
     <div class="gp-grid" id="galleryGrid">
-      <article class="gp-card" data-category="casamento" data-title="Casamento & Copo de Água" data-location="Local a preencher — Maputo" data-proof="Registo fotográfico de protocolo e entrada dos noivos">
-        <button type="button" class="gp-open" aria-label="Ampliar Casamento & Copo de Água">
+      <!-- CASAMENTOS -->
+      <article
+        class="gp-card"
+        data-category="casamento"
+        data-title="Casamento & Copo de Água"
+        data-location="Maputo"
+        data-proof="Protocolo e entrada dos noivos"
+        data-album='[
+          {"src":"assets/eventos/casamento1.jpeg","alt":"Casamento 1","label":"Principal"},
+          {"src":"assets/eventos/casamento1.1.jpg","alt":"Casamento 1.1","label":"Complementar 1.1"},
+          {"src":"assets/eventos/casamento1.2.jpg","alt":"Casamento 1.2","label":"Complementar 1.2"}
+        ]'
+      >
+        <button type="button" class="gp-open" aria-label="Ampliar Casamento 1 (3 fotos)">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/galeria/casamento-01.webp" alt="Casamento conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img src="assets/eventos/casamento1.jpeg" alt="Casamento 1 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
             <span>Casamento</span>
-            <h3>Local a preencher — Maputo</h3>
+            <h3>Maputo</h3>
             <p>Protocolo e condução da entrada dos noivos.</p>
-            <small>Ampliar ↗</small>
+            <small>Ver álbum (3 fotos) ↗</small>
           </div>
         </button>
       </article>
 
-      <article class="gp-card" data-category="lobolo" data-title="Cerimónia de Lobolo & Xiguiane" data-location="Local a preencher — Matola" data-proof="Condução tradicional e mediação entre famílias">
-        <button type="button" class="gp-open" aria-label="Ampliar Cerimónia de Lobolo & Xiguiane">
+      <article
+        class="gp-card"
+        data-category="casamento"
+        data-title="Casamento & Copo de Água"
+        data-location="Maputo"
+        data-proof="Receção dos convidados e dinâmica do salão"
+        data-album='[
+          {"src":"assets/eventos/casamento2.jpg","alt":"Casamento 2","label":"Principal"},
+          {"src":"assets/eventos/casamento2.1.jpeg","alt":"Casamento 2.1","label":"Complementar 2.1"},
+          {"src":"assets/eventos/casamento2.2.jpg","alt":"Casamento 2.2","label":"Complementar 2.2"},
+          {"src":"assets/eventos/casamento2.3.jpg","alt":"Casamento 2.3","label":"Complementar 2.3"}
+        ]'
+      >
+        <button type="button" class="gp-open" aria-label="Ampliar Casamento 2 (4 fotos)">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/galeria/lobolo-01.webp" alt="Cerimónia de Lobolo conduzida por MC Álvaro Mandlhate" loading="lazy">
+              <img src="assets/eventos/casamento2.jpg" alt="Casamento 2 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
-            <span>Lobolo</span>
-            <h3>Local a preencher — Matola</h3>
-            <p>Condução tradicional e mediação familiar.</p>
-            <small>Ampliar ↗</small>
+            <span>Casamento</span>
+            <h3>Maputo</h3>
+            <p>Coordenação do salão e momentos de palco.</p>
+            <small>Ver álbum (4 fotos) ↗</small>
           </div>
         </button>
       </article>
 
-      <article class="gp-card" data-category="graduacao" data-title="Celebração de Graduação" data-location="Local a preencher — Maputo" data-proof="Apresentação de homenagens e animação do jantar">
-        <button type="button" class="gp-open" aria-label="Ampliar Celebração de Graduação">
+      <article class="gp-card" data-category="corporativo" data-title="XXI CASP 2026" data-location="Moçambique" data-proof="Condução institucional e moderação de sessões">
+        <button type="button" class="gp-open" aria-label="Ampliar XXI CASP 2026">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/galeria/graduacao-01.webp" alt="Graduação conduzida por MC Álvaro Mandlhate" loading="lazy">
-            </div>
-          </div>
-          <div class="gp-body">
-            <span>Graduação</span>
-            <h3>Local a preencher — Maputo</h3>
-            <p>Homenagens e animação do jantar.</p>
-            <small>Ampliar ↗</small>
-          </div>
-        </button>
-      </article>
-
-      <article class="gp-card" data-category="corporativo" data-title="Encontro Institucional / Corporativo" data-location="Local a preencher — Maputo" data-proof="Direção de palco, leitura de agenda e abertura">
-        <button type="button" class="gp-open" aria-label="Ampliar Encontro Institucional">
-          <div class="gp-img-wrap">
-            <div class="gp-img-arch">
-              <img src="assets/galeria/corporativo-01.webp" alt="Evento corporativo conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img src="assets/eventos/corporativoxxicasp2026.jpeg" alt="XXI CASP 2026 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
             <span>Corporativo</span>
-            <h3>Local a preencher — Maputo</h3>
+            <h3>XXI CASP 2026</h3>
+            <p>Condução institucional e protocolo de painel.</p>
+            <small>Ampliar ↗</small>
+          </div>
+        </button>
+      </article>
+
+      <article
+        class="gp-card"
+        data-category="noivado"
+        data-title="Cerimónia de Noivado"
+        data-location="Matola"
+        data-proof="Condução da cerimónia e mediação entre famílias"
+        data-album='[
+          {"src":"assets/eventos/noivado1.jpeg","alt":"Noivado 1","label":"Principal"},
+          {"src":"assets/eventos/noivado1.2.jpeg","alt":"Noivado 1.2","label":"Complementar 1.2"},
+          {"src":"assets/eventos/noivado1.3.jpeg","alt":"Noivado 1.3","label":"Complementar 1.3"},
+          {"src":"assets/eventos/nooivado1.4.jpg","alt":"Noivado 1.4","label":"Complementar 1.4"}
+        ]'
+      >
+        <button type="button" class="gp-open" aria-label="Ampliar Cerimónia de Noivado 1 (4 fotos)">
+          <div class="gp-img-wrap">
+            <div class="gp-img-arch">
+              <img src="assets/eventos/noivado1.jpeg" alt="Noivado 1 conduzido por MC Álvaro Mandlhate" loading="lazy">
+            </div>
+          </div>
+          <div class="gp-body">
+            <span>Noivado</span>
+            <h3>Matola</h3>
+            <p>Condução da cerimónia e mediação familiar.</p>
+            <small>Ver álbum (4 fotos) ↗</small>
+          </div>
+        </button>
+      </article>
+
+      <article class="gp-card" data-category="corporativo" data-title="Encontro de Negócios" data-location="Moçambique" data-proof="Apresentação de oradores e gestão de tempos">
+        <button type="button" class="gp-open" aria-label="Ampliar Encontro de Negócios">
+          <div class="gp-img-wrap">
+            <div class="gp-img-arch">
+              <img src="assets/eventos/corporativoencontronegocios.jpeg" alt="Encontro de Negócios conduzido por MC Álvaro Mandlhate" loading="lazy">
+            </div>
+          </div>
+          <div class="gp-body">
+            <span>Corporativo</span>
+            <h3>Encontro de Negócios</h3>
+            <p>Apresentação de oradores e gestão de agenda.</p>
+            <small>Ampliar ↗</small>
+          </div>
+        </button>
+      </article>
+
+      <article
+        class="gp-card"
+        data-category="casamento"
+        data-title="Casamento & Copo de Água"
+        data-location="Maputo"
+        data-proof="Condução cerimonial e leitura de agenda"
+        data-album='[
+          {"src":"assets/eventos/casamento3.jpg","alt":"Casamento 3","label":"Principal"},
+          {"src":"assets/eventos/casamento3.1.jpg","alt":"Casamento 3.1","label":"Complementar 3.1"},
+          {"src":"assets/eventos/casamento3.2.jpg","alt":"Casamento 3.2","label":"Complementar 3.2"}
+        ]'
+      >
+        <button type="button" class="gp-open" aria-label="Ampliar Casamento 3 (3 fotos)">
+          <div class="gp-img-wrap">
+            <div class="gp-img-arch">
+              <img src="assets/eventos/casamento3.jpg" alt="Casamento 3 conduzido por MC Álvaro Mandlhate" loading="lazy">
+            </div>
+          </div>
+          <div class="gp-body">
+            <span>Casamento</span>
+            <h3>Maputo</h3>
+            <p>Condução cerimonial e leitura de agenda.</p>
+            <small>Ver álbum (3 fotos) ↗</small>
+          </div>
+        </button>
+      </article>
+
+      <article
+        class="gp-card"
+        data-category="casamento"
+        data-title="Casamento & Copo de Água"
+        data-location="Maputo"
+        data-proof="Ritmo festivo e encerramento da receção"
+        data-album='[
+          {"src":"assets/eventos/casamento5.jpg","alt":"Casamento 5","label":"Principal"},
+          {"src":"assets/eventos/casamento5.1.jpg","alt":"Casamento 5.1","label":"Complementar 5.1"},
+          {"src":"assets/eventos/casamento5.2.jpg","alt":"Casamento 5.2","label":"Complementar 5.2"},
+          {"src":"assets/eventos/casamento5.3.jpg","alt":"Casamento 5.3","label":"Complementar 5.3"}
+        ]'
+      >
+        <button type="button" class="gp-open" aria-label="Ampliar Casamento 5 (4 fotos)">
+          <div class="gp-img-wrap">
+            <div class="gp-img-arch">
+              <img src="assets/eventos/casamento5.jpg" alt="Casamento 5 conduzido por MC Álvaro Mandlhate" loading="lazy">
+            </div>
+          </div>
+          <div class="gp-body">
+            <span>Casamento</span>
+            <h3>Maputo</h3>
+            <p>Ritmo festivo e encerramento da receção.</p>
+            <small>Ver álbum (4 fotos) ↗</small>
+          </div>
+        </button>
+      </article>
+
+      <article class="gp-card" data-category="casamento" data-title="Casamento & Copo de Água" data-location="Maputo" data-proof="Registo oficial de cerimónia">
+        <button type="button" class="gp-open" aria-label="Ampliar Casamento 6">
+          <div class="gp-img-wrap">
+            <div class="gp-img-arch">
+              <img src="assets/eventos/casamento6.jpg" alt="Casamento 6 conduzido por MC Álvaro Mandlhate" loading="lazy">
+            </div>
+          </div>
+          <div class="gp-body">
+            <span>Casamento</span>
+            <h3>Maputo</h3>
+            <p>Celebração e direção de protocolo.</p>
+            <small>Ampliar ↗</small>
+          </div>
+        </button>
+      </article>
+
+      <article class="gp-card" data-category="casamento" data-title="Casamento & Copo de Água" data-location="Maputo" data-proof="Registo oficial de cerimónia">
+        <button type="button" class="gp-open" aria-label="Ampliar Casamento 7">
+          <div class="gp-img-wrap">
+            <div class="gp-img-arch">
+              <img src="assets/eventos/casamento7.jpeg" alt="Casamento 7 conduzido por MC Álvaro Mandlhate" loading="lazy">
+            </div>
+          </div>
+          <div class="gp-body">
+            <span>Casamento</span>
+            <h3>Maputo</h3>
+            <p>Receção e dinâmica com os noivos.</p>
+            <small>Ampliar ↗</small>
+          </div>
+        </button>
+      </article>
+
+      <article class="gp-card" data-category="casamento" data-title="Casamento & Copo de Água" data-location="Maputo" data-proof="Registo oficial de cerimónia">
+        <button type="button" class="gp-open" aria-label="Ampliar Casamento 8">
+          <div class="gp-img-wrap">
+            <div class="gp-img-arch">
+              <img src="assets/eventos/casamento8.jpg" alt="Casamento 8 conduzido por MC Álvaro Mandlhate" loading="lazy">
+            </div>
+          </div>
+          <div class="gp-body">
+            <span>Casamento</span>
+            <h3>Maputo</h3>
+            <p>Momentos de palco e animação.</p>
+            <small>Ampliar ↗</small>
+          </div>
+        </button>
+      </article>
+
+      <!-- NOIVADOS -->
+      <article
+        class="gp-card"
+        data-category="noivado"
+        data-title="Cerimónia de Noivado"
+        data-location="Matola"
+        data-proof="Diálogo, microfone e celebração com as famílias"
+        data-album='[
+          {"src":"assets/eventos/noivado2.jpeg","alt":"Noivado 2","label":"Principal"},
+          {"src":"assets/eventos/noivado2.1.jpeg","alt":"Noivado 2.1","label":"Complementar 2.1"},
+          {"src":"assets/eventos/novado2.2.jpeg","alt":"Noivado 2.2","label":"Complementar 2.2"},
+          {"src":"assets/eventos/noivado2.3.jpg","alt":"Noivado 2.3","label":"Complementar 2.3"},
+          {"src":"assets/eventos/noivado2.6.jpeg","alt":"Noivado 2.6","label":"Complementar 2.6"}
+        ]'
+      >
+        <button type="button" class="gp-open" aria-label="Ampliar Cerimónia de Noivado 2 (5 fotos)">
+          <div class="gp-img-wrap">
+            <div class="gp-img-arch">
+              <img src="assets/eventos/noivado2.jpeg" alt="Noivado 2 conduzido por MC Álvaro Mandlhate" loading="lazy">
+            </div>
+          </div>
+          <div class="gp-body">
+            <span>Noivado</span>
+            <h3>Matola</h3>
+            <p>Condução ao microfone e mediação entre famílias.</p>
+            <small>Ver álbum (5 fotos) ↗</small>
+          </div>
+        </button>
+      </article>
+
+      <article
+        class="gp-card"
+        data-category="noivado"
+        data-title="Cerimónia de Noivado"
+        data-location="Matola"
+        data-proof="Encerramento cerimonial e registo de família"
+        data-album='[
+          {"src":"assets/eventos/noivado3.jpg","alt":"Noivado 3","label":"Principal"},
+          {"src":"assets/eventos/noivado3.1.jpg","alt":"Noivado 3.1","label":"Complementar 3.1"},
+          {"src":"assets/eventos/noivado3.2.jpg","alt":"Noivado 3.2","label":"Complementar 3.2"}
+        ]'
+      >
+        <button type="button" class="gp-open" aria-label="Ampliar Cerimónia de Noivado 3 (3 fotos)">
+          <div class="gp-img-wrap">
+            <div class="gp-img-arch">
+              <img src="assets/eventos/noivado3.jpg" alt="Noivado 3 conduzido por MC Álvaro Mandlhate" loading="lazy">
+            </div>
+          </div>
+          <div class="gp-body">
+            <span>Noivado</span>
+            <h3>Matola</h3>
+            <p>Encerramento cerimonial e registo de família.</p>
+            <small>Ver álbum (3 fotos) ↗</small>
+          </div>
+        </button>
+      </article>
+
+      <!-- GRADUAÇÃO -->
+      <article
+        class="gp-card"
+        data-category="graduacao"
+        data-title="Celebração de Graduação"
+        data-location="Maputo"
+        data-proof="Apresentação de homenagens e animação do jantar"
+        data-album='[
+          {"src":"assets/eventos/Graduacao1.jpeg","alt":"Graduação 1","label":"Principal"},
+          {"src":"assets/eventos/graduacao1.1.jpeg","alt":"Graduação 1.1","label":"Complementar 1.1"}
+        ]'
+      >
+        <button type="button" class="gp-open" aria-label="Ampliar Celebração de Graduação (2 fotos)">
+          <div class="gp-img-wrap">
+            <div class="gp-img-arch">
+              <img src="assets/eventos/Graduacao1.jpeg" alt="Graduação conduzida por MC Álvaro Mandlhate" loading="lazy">
+            </div>
+          </div>
+          <div class="gp-body">
+            <span>Graduação</span>
+            <h3>Maputo</h3>
+            <p>Homenagens e animação do jantar.</p>
+            <small>Ver álbum (2 fotos) ↗</small>
+          </div>
+        </button>
+      </article>
+
+      <!-- CORPORATIVOS -->
+      <article class="gp-card" data-category="corporativo" data-title="Conferência Nacional" data-location="Moçambique" data-proof="Direção de palco, leitura de agenda e abertura">
+        <button type="button" class="gp-open" aria-label="Ampliar Conferência Nacional">
+          <div class="gp-img-wrap">
+            <div class="gp-img-arch">
+              <img src="assets/eventos/corporativoconferencianacional.jpeg" alt="Conferência Nacional conduzida por MC Álvaro Mandlhate" loading="lazy">
+            </div>
+          </div>
+          <div class="gp-body">
+            <span>Corporativo</span>
+            <h3>Conferência Nacional</h3>
             <p>Direção de palco, agenda e abertura oficial.</p>
-            <small>Ampliar ↗</small>
-          </div>
-        </button>
-      </article>
-
-      <article class="gp-card" data-category="prova" data-title="Feedback / Comprovativo de Cliente" data-location="Evento verificado" data-proof="Captura ou recorte autorizado de avaliação real">
-        <button type="button" class="gp-open" aria-label="Ampliar Feedback de Cliente">
-          <div class="gp-img-wrap">
-            <div class="gp-img-arch">
-              <img src="assets/galeria/prova-feedback-01.webp" alt="Comprovativo de feedback de evento" loading="lazy">
-            </div>
-          </div>
-          <div class="gp-body">
-            <span>Prova Real</span>
-            <h3>Avaliação de organização</h3>
-            <p>Feedback autorizado de cliente real.</p>
-            <small>Ampliar ↗</small>
-          </div>
-        </button>
-      </article>
-
-      <article class="gp-card" data-category="prova" data-title="Cartaz / Registo de Participação" data-location="Agenda anterior" data-proof="Material oficial ou registo de chamada do evento">
-        <button type="button" class="gp-open" aria-label="Ampliar Cartaz / Registo de Participação">
-          <div class="gp-img-wrap">
-            <div class="gp-img-arch">
-              <img src="assets/galeria/prova-cartaz-01.webp" alt="Registo de participação em evento" loading="lazy">
-            </div>
-          </div>
-          <div class="gp-body">
-            <span>Prova Real</span>
-            <h3>Registo de participação</h3>
-            <p>Material oficial de eventos realizados.</p>
             <small>Ampliar ↗</small>
           </div>
         </button>
@@ -345,9 +713,9 @@
     <ul class="gp-venues-list">
       <li>Maputo (Cidade)</li>
       <li>Matola</li>
-      <li>Salão / Quinta 1 (substituir)</li>
-      <li>Hotel / Centro de Conferências (substituir)</li>
-      <li>Espaço Familiar / Xiguiane (substituir)</li>
+      <li>XXI CASP 2026</li>
+      <li>Conferência Nacional</li>
+      <li>Encontro de Negócios</li>
     </ul>
     <a class="btn gold-muted" href="index.html#contactos">Reservar a minha data</a>
   </section>
@@ -358,16 +726,31 @@
   <p>A voz do seu evento!</p>
   <small>© <span id="year"></span> MC Álvaro Mandlhate. Todos os direitos reservados.</small>
 </footer>
+<a class="wa-float" href="https://wa.me/258866519590?text=Ol%C3%A1%20%C3%81lvaro%2C%20gostaria%20de%20consultar%20a%20disponibilidade%20para%20o%20meu%20evento." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+  <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3C9.4 3 4 8.4 4 15c0 2.2.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.7 1.4 5.8 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22c-1.9 0-3.7-.5-5.2-1.4l-.4-.2-4.1.8.9-4-.3-.4C6 18.2 5.400 16.700 5.400 15 5.400 9.200 10.200 4.400 16 4.400S26.600 9.200 26.600 15 21.800 25 16 25zm5.800-7.500c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7l.5-.6c.1-.2.200-.3.300-.5.100-.2 0-.4 0-.6l-1-2.300c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.200-1.200 2.800s1.200 3.300 1.400 3.500c.2.200 2.400 3.700 5.800 5.100.8.400 1.400.6 1.900.7.800.3 1.500.2 2.100.1.600-.1 1.900-.8 2.200-1.500.3-.8.300-1.400.2-1.500-.1-.2-.3-.3-.6-.4z"/></svg>
+  <span>WhatsApp</span>
+</a>
 
-<!-- Lightbox em tela cheia -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização da galeria em tela cheia" hidden>
-  <button class="lb-close" id="lbClose" type="button" aria-label="Fechar tela cheia">✕</button>
-  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Imagem anterior">‹</button>
-  <figure class="lb-stage">
-    <img id="lbImg" src="" alt="">
-    <figcaption id="lbCaption"></figcaption>
-  </figure>
-  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Próxima imagem">›</button>
+<!-- Modal / Lightbox organizado -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-top">
+    <div class="lb-meta">
+      <strong class="lb-title" id="lbTitle"></strong>
+      <span class="lb-counter" id="lbCounter"></span>
+    </div>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Fechar modal">✕</button>
+  </div>
+
+  <div class="lb-body">
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Imagem anterior">‹</button>
+    <figure class="lb-stage">
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Próxima imagem">›</button>
+  </div>
+
+  <div class="lb-thumbs" id="lbThumbs" aria-label="Fotos do álbum"></div>
 </div>
 
 <script>
@@ -395,52 +778,107 @@
     });
   });
 
-  // Lightbox
+  // Modal / Lightbox por álbum do evento
   const lightbox = document.getElementById('lightbox');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbCounter = document.getElementById('lbCounter');
   const lbImg = document.getElementById('lbImg');
   const lbCaption = document.getElementById('lbCaption');
+  const lbThumbs = document.getElementById('lbThumbs');
   const lbClose = document.getElementById('lbClose');
   const lbPrev = document.getElementById('lbPrev');
   const lbNext = document.getElementById('lbNext');
-  let visibleCards = [];
-  let currentIndex = 0;
 
-  function showSlide(index) {
-    if (!visibleCards.length) return;
-    currentIndex = (index + visibleCards.length) % visibleCards.length;
-    const card = visibleCards[currentIndex];
-    const img = card.querySelector('img');
-    lbImg.src = img.src;
-    lbImg.alt = img.alt;
-    lbCaption.textContent = `${card.dataset.title} — ${card.dataset.location} (${card.dataset.proof})`;
+  let activeAlbum = [];
+  let activeMeta = null;
+  let currentIndex = 0;
+  let lastTrigger = null;
+
+  function buildThumbs() {
+    lbThumbs.innerHTML = '';
+    if (activeAlbum.length <= 1) {
+      lbThumbs.hidden = true;
+      return;
+    }
+    lbThumbs.hidden = false;
+    activeAlbum.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lb-thumb';
+      btn.setAttribute('aria-label', `Ver foto ${idx + 1}`);
+      btn.innerHTML = `<img src="${item.src}" alt="${item.alt || ''}">`;
+      btn.addEventListener('click', () => renderAlbumSlide(idx));
+      lbThumbs.appendChild(btn);
+    });
+  }
+
+  function renderAlbumSlide(index) {
+    if (!activeAlbum.length || !activeMeta) return;
+    currentIndex = (index + activeAlbum.length) % activeAlbum.length;
+    const item = activeAlbum[currentIndex];
+
+    lbTitle.textContent = activeMeta.title;
+    lbCounter.textContent = activeAlbum.length > 1 ? `${currentIndex + 1} / ${activeAlbum.length}` : '1 / 1';
+    lbImg.src = item.src;
+    lbImg.alt = item.alt || activeMeta.title;
+
+    const parts = [activeMeta.location, activeMeta.proof, item.label].filter(Boolean);
+    lbCaption.textContent = parts.join(' · ');
+
+    const hideNav = activeAlbum.length <= 1;
+    lbPrev.hidden = hideNav;
+    lbNext.hidden = hideNav;
+
+    Array.from(lbThumbs.children).forEach((btn, idx) => {
+      btn.setAttribute('aria-current', idx === currentIndex ? 'true' : 'false');
+    });
   }
 
   cards.forEach(card => {
-    card.querySelector('.gp-open').addEventListener('click', () => {
-      visibleCards = cards.filter(c => !c.hidden);
-      currentIndex = visibleCards.indexOf(card);
-      showSlide(currentIndex);
+    const trigger = card.querySelector('.gp-open');
+    trigger.addEventListener('click', () => {
+      const mainImg = card.querySelector('img');
+      let album = [];
+      if (card.dataset.album) {
+        try { album = JSON.parse(card.dataset.album); } catch { album = []; }
+      }
+      if (!album.length) {
+        album = [{ src: mainImg.src, alt: mainImg.alt, label: 'Principal' }];
+      }
+
+      lastTrigger = trigger;
+      activeAlbum = album;
+      activeMeta = {
+        title: card.dataset.title || '',
+        location: card.dataset.location || '',
+        proof: card.dataset.proof || ''
+      };
+
+      buildThumbs();
+      renderAlbumSlide(0);
       lightbox.hidden = false;
       document.body.style.overflow = 'hidden';
+      lbClose.focus();
     });
   });
 
   function closeLightbox() {
     lightbox.hidden = true;
     document.body.style.overflow = '';
+    if (lastTrigger) lastTrigger.focus();
   }
 
   lbClose.addEventListener('click', closeLightbox);
-  lbPrev.addEventListener('click', () => showSlide(currentIndex - 1));
-  lbNext.addEventListener('click', () => showSlide(currentIndex + 1));
+  lbPrev.addEventListener('click', () => renderAlbumSlide(currentIndex - 1));
+  lbNext.addEventListener('click', () => renderAlbumSlide(currentIndex + 1));
   lightbox.addEventListener('click', e => {
     if (e.target === lightbox) closeLightbox();
   });
   document.addEventListener('keydown', e => {
     if (lightbox.hidden) return;
     if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') showSlide(currentIndex - 1);
-    if (e.key === 'ArrowRight') showSlide(currentIndex + 1);
+    if (e.key === 'ArrowLeft' && activeAlbum.length > 1) renderAlbumSlide(currentIndex - 1);
+    if (e.key === 'ArrowRight' && activeAlbum.length > 1) renderAlbumSlide(currentIndex + 1);
   });
 </script>
 </body>
