@@ -114,11 +114,15 @@
     }
     .gp-img-arch img {
       width: 100%;
-      height: 270px;
+      height: 280px;
       object-fit: cover;
+      object-position: 50% 15%;
       display: block;
       transition: transform .35s ease;
     }
+    .gp-img-arch img.pos-top { object-position: 50% 5%; }
+    .gp-img-arch img.pos-upper { object-position: 50% 12%; }
+    .gp-img-arch img.pos-center { object-position: 50% 25%; }
     .gp-card:hover .gp-img-arch img { transform: scale(1.04); }
     .gp-body {
       padding: 20px 22px 24px;
@@ -342,8 +346,6 @@
 </head>
 <body>
 
-
-
 <div class="gallery-hero">
   <header class="header">
     <a class="brand" href="index.html">
@@ -356,7 +358,7 @@
       <a href="index.html#sobre">Sobre</a>
       <a href="index.html#servicos">Serviços</a>
       <a href="galeria.html">Galeria</a>
-        <a href="tabela-2027.html">Preços</a>
+      <a href="index.html#precos">Preços</a>
       <a class="navbutton" href="index.html#contactos">Reservar Data</a>
     </nav>
   </header>
@@ -401,7 +403,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar Casamento 1 (3 fotos)">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/casamento1.jpeg" alt="Casamento 1 conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-top" src="assets/eventos/casamento1.jpeg" alt="Casamento 1 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
@@ -429,7 +431,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar Casamento 2 (4 fotos)">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/casamento2.jpg" alt="Casamento 2 conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-top" src="assets/eventos/casamento2.jpg" alt="Casamento 2 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
@@ -445,7 +447,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar XXI CASP 2026">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/corporativoxxicasp2026.jpeg" alt="XXI CASP 2026 conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-top" src="assets/eventos/corporativoxxicasp2026.jpeg" alt="XXI CASP 2026 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
@@ -473,7 +475,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar Cerimónia de Noivado 1 (4 fotos)">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/noivado1.jpeg" alt="Noivado 1 conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-top" src="assets/eventos/noivado1.jpeg" alt="Noivado 1 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
@@ -489,7 +491,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar Encontro de Negócios">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/corporativoencontronegocios.jpeg" alt="Encontro de Negócios conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-upper" src="assets/eventos/corporativoencontronegocios.jpeg" alt="Encontro de Negócios conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
@@ -516,7 +518,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar Casamento 3 (3 fotos)">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/casamento3.jpg" alt="Casamento 3 conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-top" src="assets/eventos/casamento3.jpg" alt="Casamento 3 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
@@ -544,7 +546,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar Casamento 5 (4 fotos)">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/casamento5.jpg" alt="Casamento 5 conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-top" src="assets/eventos/casamento5.jpg" alt="Casamento 5 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
@@ -560,7 +562,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar Casamento 6">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/casamento6.jpg" alt="Casamento 6 conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-top" src="assets/eventos/casamento6.jpg" alt="Casamento 6 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
@@ -576,7 +578,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar Casamento 7">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/casamento7.jpeg" alt="Casamento 7 conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-top" src="assets/eventos/casamento7.jpeg" alt="Casamento 7 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
@@ -592,7 +594,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar Casamento 8">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/casamento8.jpg" alt="Casamento 8 conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-top" src="assets/eventos/casamento8.jpg" alt="Casamento 8 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
@@ -622,7 +624,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar Cerimónia de Noivado 2 (5 fotos)">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/noivado2.jpeg" alt="Noivado 2 conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-top" src="assets/eventos/noivado2.jpeg" alt="Noivado 2 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
@@ -649,7 +651,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar Cerimónia de Noivado 3 (3 fotos)">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/noivado3.jpg" alt="Noivado 3 conduzido por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-top" src="assets/eventos/noivado3.jpg" alt="Noivado 3 conduzido por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
@@ -676,7 +678,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar Celebração de Graduação (2 fotos)">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/Graduacao1.jpeg" alt="Graduação conduzida por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-top" src="assets/eventos/Graduacao1.jpeg" alt="Graduação conduzida por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
@@ -693,7 +695,7 @@
         <button type="button" class="gp-open" aria-label="Ampliar Conferência Nacional">
           <div class="gp-img-wrap">
             <div class="gp-img-arch">
-              <img src="assets/eventos/corporativoconferencianacional.jpeg" alt="Conferência Nacional conduzida por MC Álvaro Mandlhate" loading="lazy">
+              <img class="pos-top" src="assets/eventos/corporativoconferencianacional.jpeg" alt="Conferência Nacional conduzida por MC Álvaro Mandlhate" loading="lazy">
             </div>
           </div>
           <div class="gp-body">
